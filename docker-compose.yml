@@ -3,7 +3,7 @@ services:
     image: raceboard
     command: python -m raceboard.worker
     volumes:
-      - C:/Users/AirWan/Documents/iRacing/telemetry:/telemetry:ro
+      - ${IBT_DIR}:/telemetry:ro
     environment:
       RACEBOARD_TELEMETRY_DIR: /telemetry
       RACEBOARD_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
@@ -12,6 +12,7 @@ services:
         condition: service_healthy
 
   dashboard:
+    build: .
     image: raceboard
     ports:
       - "8501:8501"
