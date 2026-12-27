@@ -47,37 +47,25 @@ et les fichiers **`.ibt`** (sauvegardés dans `iRacing/telemetry/`).
 - L'ingénieur radio utilise le SDK (ADR 0003).
 
 ## Installation
-Prérequis : Windows, Python 3.12, Git. Toutes les commandes se tapent dans PowerShell.
+Prérequis : Windows, Git et Docker Desktop (démarré). Toutes les commandes se tapent dans PowerShell.
 
 1. Récupérer le projet
    ```
    git clone https://github.com/AirWan-dev/raceboard.git
    cd raceboard
    ```
-2. Créer puis activer l'environnement Python (l'activation est à refaire dans chaque nouvelle fenêtre)
+2. Créer le fichier de configuration, puis y renseigner `POSTGRES_PASSWORD` (lettres et chiffres) et `IBT_DIR` (dossier des `.ibt`)
    ```
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
+   Copy-Item .env.example .env
    ```
-3. Installer RaceBoard et ses dépendances
+3. Démarrer RaceBoard
    ```
-   py -m pip install -r requirements-dev.txt
+   docker compose up
    ```
-   (requirements.txt seul ne suffit pas : la ligne `-e .`, qui installe RaceBoard lui-même, est dans requirements-dev.txt)
-   
-4. Configurer (dans la même fenêtre)
-   ```
-   $env:RACEBOARD_DATABASE_URL = "postgresql://<utilisateur>:<mot de passe>@<serveur>:5432/<base>"
-   $env:RACEBOARD_TELEMETRY_DIR = "C:\Users\<vous>\Documents\iRacing\telemetry"
-   ```
-5. Importer les .ibt dans la base
-   ```
-   py -m raceboard.worker
-   ```
-6. Lancer le dashboard, puis ouvrir http://localhost:8501
-   ```
-   py -m raceboard.dashboard
-   ```
+4. Ouvrir http://localhost:8501
+
+## Développement (sans Docker)
+
 ## Construction par couches
 On ne passe à la couche suivante qu'une fois la précédente **réellement maîtrisée**.
 - **v0.1** — squelette : parsing `.ibt` → base → dashboard (sur ma machine, sans conteneur).
