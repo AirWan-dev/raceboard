@@ -65,7 +65,17 @@ Prérequis : Windows, Git et Docker Desktop (démarré). Toutes les commandes se
 4. Ouvrir http://localhost:8501
 
 ## Développement (sans Docker)
+Prérequis : Python 3.12. À lancer depuis le dossier `raceboard`.
 
+1. Créer puis activer l'environnement Python (l'activation est à refaire dans chaque nouvelle fenêtre)
+   ```
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+2. Installer RaceBoard et ses dépendances de développement
+   ```
+   py -m pip install -r requirements-dev.txt
+   ```
 ## Construction par couches
 On ne passe à la couche suivante qu'une fois la précédente **réellement maîtrisée**.
 - **v0.1** — squelette : parsing `.ibt` → base → dashboard (sur ma machine, sans conteneur).
@@ -121,7 +131,7 @@ Règles pour ce plan :
 - Les étapes ne se réordonnent pas et ne s'ajoutent pas sans décision d'Erwan.
 - Seul Erwan met à jour la colonne « État ».
 
-## Plan de la v0.2
+## Plan de la v0.2 (terminée)
 Chaque étape a un critère « terminé » vérifiable. On ne passe à la suivante que lorsqu'il est rempli.
 Colonne « Qui » : **Erwan** = fait à la main ; **Claude Code** = code applicatif (voir `CLAUDE.md`).
 
@@ -134,7 +144,7 @@ Colonne « Qui » : **Erwan** = fait à la main ; **Claude Code** = code applica
 | e | **Dashboard en conteneur** : port 8501 publié, même volume | Erwan | http://localhost:8501 affiche la session de référence (McLaren Fuji : 7 tours, 5 valides, 1:38.716) | ✅ terminé |
 | f | **docker compose** : worker + dashboard en une commande | Erwan | `docker compose up` démarre tout ; après `down` puis `up`, les données sont toujours là | ✅ terminé |
 | g | **PostgreSQL** : 3e conteneur, premier secret | Claude Code (`db.py`) + Erwan (conteneur, secret) | Même session de référence affichée depuis PostgreSQL ; tests verts ; aucun mot de passe dans le dépôt | ✅ terminé |
-| h | **Clôture v0.2** : Installation du README réécrite pour Docker, tag Git `v0.2` | Erwan | Un clone neuf + `docker compose up` = appli qui tourne, sans aucune variable Windows permanente | ⬜ à faire |
+| h | **Clôture v0.2** : Installation du README réécrite pour Docker, tag Git `v0.2` | Erwan | Un clone neuf + `docker compose up` = appli qui tourne, sans aucune variable Windows permanente | ✅ terminé |
 
 Règles pour ce plan :
 - Une étape = un périmètre. Ne pas anticiper une étape suivante (pas de compose à l'étape d, pas de PostgreSQL avant l'étape g…).
@@ -142,4 +152,4 @@ Règles pour ce plan :
 - Seul Erwan met à jour la colonne « État ».
 
 ## État actuel
-Étape en cours : **v0.2 — étape h** (Clôture v0.2). v0.1 terminée (tag `v0.1`).
+Étape en cours : **v0.2 terminée (tag v0.2). Prochaine étape : v0.3 (CI/CD).**
